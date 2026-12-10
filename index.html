@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Жеке репетитор қызметтері</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- АВТОРИЗАЦИЯ -->
+<div id="authPage">
+    <div class="auth-box">
+
+        <div class="auth-logo">NEW<span>Pro</span></div>
+
+        <div class="auth-tabs">
+            <button id="loginTab" class="auth-tab active">Кіру</button>
+            <button id="registerTab" class="auth-tab">Тіркелу</button>
+        </div>
+
+        <!-- Кіру -->
+        <form id="loginForm">
+            <h2>Қош келдіңіз!</h2>
+            <p class="auth-description">Аккаунтыңызға кіріңіз</p>
+
+            <label>Email</label>
+            <input type="email" id="loginEmail" placeholder="example@gmail.com">
+
+            <label>Құпиясөз</label>
+            <input type="password" id="loginPassword" placeholder="Құпиясөзіңіз">
+
+            <p class="error-message" id="loginError"></p>
+
+            <button type="submit" class="auth-submit">Кіру</button>
+
+            <p class="auth-switch">
+                Аккаунтыңыз жоқ па?
+                <a href="#" id="goRegister">Тіркелу</a>
+            </p>
+        </form>
+
+        <!-- Тіркелу -->
+        <form id="registerForm" style="display:none;">
+            <h2>Аккаунт құру</h2>
+            <p class="auth-description">Жаңа аккаунт тіркеңіз</p>
+
+            <label>Аты-жөніңіз</label>
+            <input type="text" id="regName" placeholder="Аты-жөніңіз">
+
+            <label>Телефон нөмірі</label>
+            <input type="tel" id="regPhone" placeholder="+7 700 000 00 00">
+
+            <label>Email</label>
+            <input type="email" id="regEmail" placeholder="example@gmail.com">
+
+            <label>Құпиясөз</label>
+            <input type="password" id="regPassword" placeholder="Кемінде 8 таңба">
+
+            <label>Құпиясөзді қайталаңыз</label>
+            <input type="password" id="regPassword2" placeholder="Құпиясөзді қайталаңыз">
+
+            <p class="error-message" id="registerError"></p>
+
+            <button type="submit" class="auth-submit">Тіркелу</button>
+
+            <p class="auth-switch">
+                Аккаунтыңыз бар ма?
+                <a href="#" id="goLogin">Кіру</a>
+            </p>
+        </form>
+
+    </div>
+</div>
+
+<!-- НАВИГАЦИЯ -->
+<header class="site-content">
+    <nav class="navbar">
+        <div class="logo">NEW<span>Pro</span></div>
+
+        <ul class="nav-links">
+            <li><a href="#home">Басты бет</a></li>
+            <li><a href="#about">Мен туралы</a></li>
+            <li><a href="#subjects">Бағыттар</a></li>
+            <li><a href="#method">Әдістеме</a></li>
+            <li><a href="#format">Формат</a></li>
+            <li><a href="#advantages">Артықшылықтар</a></li>
+            <li><a href="#contact">Байланыс</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- 1. БАСТЫ БЕТ -->
+<section id="home" class="hero site-content">
+
+    <div class="hero-content">
+        <p class="subtitle">БІЛІМ — БОЛАШАҚТЫҢ КІЛТІ</p>
+
+        <h1>Жеке репетитор қызметтері</h1>
+
+        <p>Сапалы білім мен жоғары нәтижеге бірге жетейік!</p>
+
+        <a href="#contact" class="btn">Сабаққа жазылу</a>
+    </div>
+
+</section>
+
+<!-- 2. МЕН ТУРАЛЫ -->
+<section id="about" class="section site-content">
+    <h2>Мен туралы</h2>
+    <p>Мен — тәжірибелі жеке репетитормын.</p>
+    <p>Жоғары педагогикалық білімім бар.</p>
+    <p>Оқушыларға сапалы білім беріп, жоғары нәтижеге жетуге көмектесемін.</p>
+</section>
+
+<!-- 3. САБАҚ БАҒЫТТАРЫ -->
+<section id="subjects" class="section site-content">
+    <h2>Сабақ бағыттары</h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Мектеп бағдарламасы</h3>
+            <p>Үй тапсырмасы мен күрделі тақырыптарды түсіндіру.</p>
+        </div>
+
+        <div class="card">
+            <h3>ҰБТ дайындығы</h3>
+            <p>ҰБТ, БЖБ және ТЖБ емтихандарына дайындық.</p>
+        </div>
+
+        <div class="card">
+            <h3>Білімді толықтыру</h3>
+            <p>Түсінбеген тақырыптарды қайталау және бекіту.</p>
+        </div>
+    </div>
+</section>
+
+<!-- 4. ОҚЫТУ ӘДІСТЕМЕСІ -->
+<section id="method" class="section site-content">
+    <h2>Оқыту әдістемесі</h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Жеке жоспар</h3>
+            <p>Әр оқушының деңгейіне сай оқу жоспары.</p>
+        </div>
+
+        <div class="card">
+            <h3>Қарапайым түсіндіру</h3>
+            <p>Күрделі тақырыптарды түсінікті тілмен жеткізу.</p>
+        </div>
+
+        <div class="card">
+            <h3>Заманауи технология</h3>
+            <p>Интерактивті тапсырмалар мен көрнекіліктер.</p>
+        </div>
+    </div>
+</section>
+
+<!-- 5. САБАҚ ФОРМАТЫ -->
+<section id="format" class="section site-content">
+    <h2>Сабақ форматы мен кестесі</h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Онлайн</h3>
+            <p>Zoom немесе Google Meet арқылы.</p>
+        </div>
+
+        <div class="card">
+            <h3>Офлайн</h3>
+            <p>Келісілген мекенжай бойынша.</p>
+        </div>
+
+        <div class="card">
+            <h3>Сабақ ұзақтығы</h3>
+            <p>60 минут. Жеке немесе 2–4 адамдық топ.</p>
+        </div>
+    </div>
+</section>
+
+<!-- 6. АРТЫҚШЫЛЫҚТАР -->
+<section id="advantages" class="section site-content">
+    <h2>Неге мені таңдау керек?</h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Жеке көзқарас</h3>
+            <p>Әр оқушыға жеке көңіл бөлу.</p>
+        </div>
+
+        <div class="card">
+            <h3>Нәтижеге бағытталу</h3>
+            <p>Оқушының білім деңгейін тұрақты бақылау.</p>
+        </div>
+
+        <div class="card">
+            <h3>Тегін сынақ сабағы</h3>
+            <p>Алғашқы сабақта оқыту әдісімен танысу.</p>
+        </div>
+    </div>
+</section>
+
+<!-- 7. БАЙЛАНЫС -->
+<section id="contact" class="section contact site-content">
+    <h2>Байланыс және жазылу</h2>
+
+    <p>Сабаққа жазылу үшін бізбен байланысыңыз.</p>
+
+    <div class="contact-info">
+        <p>Телефон: +7 (775) 990 30 35</p>
+        <p>Instagram: @NEWpro</p>
+        <p>Telegram: @newpro</p>
+    </div>
+
+    <a href="https://wa.me/" class="btn">WhatsApp арқылы жазылу</a>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-content">
+    <p>© 2026 NEWPro. Барлық құқықтар қорғалған.</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,731 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+/* ===== НЕГІЗГІ СТИЛЬ ===== */
+
+:root {
+    --bg: #101317;
+    --surface: #191e24;
+    --surface2: #222931;
+    --orange: #ff8a24;
+    --lime: #b7f34a;
+    --ice: #f5faff;
+    --muted: #b5c0cc;
+    --border: #343e48;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Manrope', sans-serif;
+    background: var(--bg);
+    color: var(--ice);
+}
+
+/* ===== НАВИГАЦИЯ ===== */
+
+header {
+    width: 100%;
+    background: rgba(16, 19, 23, 0.96);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(15px);
+}
+
+.navbar {
+    max-width: 1250px;
+    margin: auto;
+    padding: 20px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    color: var(--orange);
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.logo span {
+    color: var(--lime);
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--ice);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--lime);
+}
+
+/* ===== БАСТЫ БЕТ ===== */
+
+.hero {
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    padding: 80px 10%;
+    background:
+        radial-gradient(circle at 85% 35%, #b7f34a20, transparent 30%),
+        radial-gradient(circle at 70% 80%, #ff8a2420, transparent 35%),
+        linear-gradient(120deg, #101317, #202832);
+    color: var(--ice);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: var(--lime);
+    opacity: 0.08;
+    border-radius: 50%;
+    right: 8%;
+    top: 15%;
+    filter: blur(70px);
+}
+
+.hero-content {
+    max-width: 700px;
+    position: relative;
+    z-index: 1;
+    animation: appear 1s ease;
+}
+
+.subtitle {
+    color: var(--lime);
+    letter-spacing: 4px;
+    font-size: 13px;
+    font-weight: 800;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    color: var(--ice);
+    font-size: clamp(38px, 6vw, 65px);
+    line-height: 1.15;
+    margin-bottom: 25px;
+}
+
+.hero-content > p:not(.subtitle) {
+    color: var(--muted);
+    font-size: 18px;
+    margin-bottom: 35px;
+    line-height: 1.8;
+}
+
+/* ===== БАТЫРМАЛАР ===== */
+
+.btn {
+    display: inline-block;
+    padding: 16px 30px;
+    background: var(--orange);
+    color: #171717;
+    text-decoration: none;
+    border-radius: 12px;
+    font-weight: 800;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: var(--lime);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px #b7f34a35;
+}
+
+/* ===== ЖАЛПЫ БӨЛІМДЕР ===== */
+
+.section {
+    max-width: 1250px;
+    margin: auto;
+    padding: 90px 30px;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.section.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.section h2 {
+    font-size: 36px;
+    margin-bottom: 35px;
+    color: var(--ice);
+}
+
+.section h2::after {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--orange), var(--lime));
+    border-radius: 10px;
+    margin: 15px auto 0;
+}
+
+.section > p {
+    color: var(--muted);
+    margin: 12px 0;
+    line-height: 1.8;
+}
+
+/* ===== КАРТОЧКАЛАР ===== */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.card {
+    background: linear-gradient(145deg, #20272f, #171c22);
+    padding: 35px 25px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    box-shadow: 0 10px 35px #00000025;
+    transition: 0.35s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    border-color: var(--lime);
+    box-shadow: 0 18px 40px #b7f34a12;
+}
+
+.card h3 {
+    font-size: 20px;
+    margin-bottom: 15px;
+    color: var(--lime);
+}
+
+.card p {
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+/* ===== БАЙЛАНЫС ===== */
+
+.contact {
+    max-width: none;
+    background:
+        radial-gradient(circle at 80% 20%, #ff8a2415, transparent 35%),
+        #191e24;
+    color: var(--ice);
+    border-top: 1px solid var(--border);
+}
+
+.contact h2 {
+    color: var(--ice);
+}
+
+.contact > p {
+    color: var(--muted);
+}
+
+.contact-info {
+    margin: 30px 0;
+    line-height: 2.5;
+    color: var(--ice);
+}
+
+/* ===== FOOTER ===== */
+
+footer {
+    background: #0b0e12;
+    color: var(--muted);
+    text-align: center;
+    padding: 25px;
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+}
+
+/* ===== АНИМАЦИЯ ===== */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== АВТОРИЗАЦИЯ ===== */
+
+#authPage {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    background:
+        radial-gradient(circle at 20% 20%, #ff8a2425, transparent 35%),
+        radial-gradient(circle at 80% 80%, #b7f34a20, transparent 35%),
+        #101317;
+}
+
+.auth-box {
+    width: 100%;
+    max-width: 440px;
+    padding: 40px;
+    background: linear-gradient(145deg, #242c35, #191e24);
+    border: 1px solid #424c57;
+    border-radius: 25px;
+    box-shadow: 0 25px 80px #00000070;
+    animation: appear 0.6s ease;
+}
+
+.auth-logo {
+    text-align: center;
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--ice);
+    margin-bottom: 30px;
+}
+
+.auth-logo span {
+    color: var(--lime);
+}
+
+/* AUTH TABS */
+
+.auth-tabs {
+    display: flex;
+    background: #11161b;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 5px;
+    margin-bottom: 30px;
+}
+
+.auth-tab {
+    flex: 1;
+    border: none;
+    padding: 13px;
+    border-radius: 9px;
+    cursor: pointer;
+    background: transparent;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--muted);
+    transition: 0.3s;
+}
+
+.auth-tab.active {
+    background: var(--orange);
+    color: #171717;
+}
+
+/* AUTH TEXT */
+
+.auth-box h2 {
+    color: var(--ice);
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.auth-description {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+/* INPUTS */
+
+.auth-box label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ice);
+    margin: 16px 0 8px;
+}
+
+.auth-box input {
+    width: 100%;
+    padding: 14px;
+    background: #11161b;
+    border: 1px solid #424c57;
+    border-radius: 10px;
+    outline: none;
+    color: var(--ice);
+    font-family: inherit;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.auth-box input::placeholder {
+    color: #84919e;
+}
+
+.auth-box input:focus {
+    border-color: var(--lime);
+    box-shadow: 0 0 0 3px #b7f34a20;
+}
+
+/* AUTH BUTTON */
+
+.auth-submit {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 11px;
+    background: var(--orange);
+    color: #171717;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: 0.3s;
+}
+
+.auth-submit:hover {
+    background: var(--lime);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px #b7f34a25;
+}
+
+/* AUTH LINKS */
+
+.auth-switch {
+    text-align: center;
+    margin-top: 22px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.auth-switch a {
+    color: var(--lime);
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.auth-switch a:hover {
+    color: var(--orange);
+}
+
+/* ERROR */
+
+.error-message {
+    color: #ff7777;
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 8px;
+    line-height: 1.5;
+    min-height: 0;
+}
+
+/* ===== САЙТТЫ АВТОРИЗАЦИЯҒА ДЕЙІН ЖАСЫРУ ===== */
+
+.site-content {
+    display: none !important;
+}
+
+/* Авторизациядан кейін сайтты көрсету */
+
+.site-content.unlocked {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+}
+
+.site-content.unlocked.hero {
+    display: flex !important;
+}
+
+/* Бөлімдерді көрсету */
+
+.site-content.unlocked .section,
+.site-content.unlocked.section {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+}
+
+.site-content.unlocked .card {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 900px) {
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .navbar {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        min-height: 500px;
+        padding: 60px 25px;
+    }
+
+    .section {
+        padding: 65px 20px;
+    }
+
+    .section h2 {
+        font-size: 28px;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .auth-box {
+        padding: 25px;
+    }
+}
+
+/* ===== БАСТЫ БЕТКЕ ФОТО ҚОЮ ===== */
+
+.hero {
+    min-height: 700px;
+    width: 100%;
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(10, 14, 18, 0.90),
+            rgba(10, 14, 18, 0.45),
+            rgba(10, 14, 18, 0.15)
+        ),
+        url("images/hero.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    align-items: center;
+    padding: 80px 10%;
+}
+
+/* Мәтін анық көрінуі үшін */
+.hero h1 {
+    color: #F5FAFF;
+    text-shadow: 0 3px 15px #00000080;
+}
+
+.hero-content > p:not(.subtitle) {
+    color: #F5FAFF;
+}
+
+/* Телефонға бейімдеу */
+@media (max-width: 600px) {
+    .hero {
+        min-height: 600px;
+        background-position: center;
+    }
+}
+
+/* БАСТЫ БЕТТІҢ ФОТОСЫ */
+
+.hero {
+    background:
+        linear-gradient(
+            90deg,
+            rgba(10, 14, 18, 0.88),
+            rgba(10, 14, 18, 0.30)
+        ),
+        url("images/hero.jpg") center / cover no-repeat !important;
+
+    min-height: 750px;
+    display: flex;
+    align-items: center;
+    padding: 80px 10%;
+}
+
+.hero-content {
+    max-width: 700px;
+    position: relative;
+    z-index: 2;
+}
+
+.hero h1 {
+    color: #f5faff;
+}
+
+.hero-content > p:not(.subtitle) {
+    color: #f5faff;
+}
+
+/* ПРОФИЛЬ */
+.profile-wrapper {
+    position: relative;
+    display: inline-block;
+    margin-left: 18px;
+    z-index: 1000;
+}
+
+.profile-button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 16px;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 12px;
+    background: #202832;
+    color: #f5faff;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.profile-button:hover {
+    background: #ff8a24;
+    color: white;
+}
+
+.profile-icon {
+    font-size: 18px;
+}
+
+.profile-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    width: 280px;
+    padding: 22px;
+    background: #202832;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.4);
+    color: #f5faff;
+}
+
+.profile-menu.show {
+    display: block;
+}
+
+.profile-heading {
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 18px;
+    color: #b7f34a;
+}
+
+.profile-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 15px;
+    overflow-wrap: anywhere;
+}
+
+.profile-info span {
+    color: #9daab8;
+    font-size: 12px;
+}
+
+.profile-info strong {
+    color: #f5faff;
+    font-size: 14px;
+}
+
+.logout-button {
+    width: 100%;
+    margin-top: 12px;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: #e53935;
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.logout-button:hover {
+    background: #b71c1c;
+    transform: translateY(-2px);
+}
+/* Байланыс пен профильді бір деңгейге қою */
+nav {
+    display: flex;
+    align-items: center;
+}
+
+nav .profile {
+    align-self: center;
+    margin-top: 0;
+    position: relative;
+    top: 0;
+}
+
+nav a {
+    display: flex;
+    align-items: center;
+}nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    gap: 15px;
+}
+
+nav a,
+nav .profile {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 45px;
+    padding: 0 10px;
+    margin: 0;
+    position: static;
+    font-size: 15px;
+    line-height: 1;
+    white-space: nowrap;
+    background: transparent;
+    border: none;
+    color: inherit;
+    text-decoration: none;
+    font-family: inherit;
+    cursor: pointer;
+}
